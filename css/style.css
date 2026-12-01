@@ -226,9 +226,7 @@ address{color:#2b2f36}
 .foot a,.foot b{color:#fff}
 .foot .copy{color:#d5d8de}
 
-/* Single "Since 2000" strip */
-.trust.solo ul{display:block;max-width:1240px;margin:0 auto}
-.trust.solo li{padding:26px 0 26px 18px!important;border:0!important;border-left:4px solid #2a368c!important;margin:22px 0;display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
-.trust.solo b{font-size:clamp(24px,3vw,32px)}
-.trust.solo span{font-size:16px;color:#4a505c}
-.trust.solo li{padding-top:4px!important;padding-bottom:4px!important}
+/* Single "Since 2000" strip, centred */
+.trust.solo ul{display:block;max-width:1240px;margin:0 auto;padding:0}
+.trust.solo li{display:block;text-align:center;padding:26px 0!important;border:0!important;margin:0}
+.trust.solo b{font-size:clamp(24px,3vw,32px);letter-spacing:.01em}
