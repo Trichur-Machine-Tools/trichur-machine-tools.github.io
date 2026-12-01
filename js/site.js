@@ -47,8 +47,9 @@ const buttons = name => `<div class="btns">
   <a class="btn wa" href="${wa('Hello TMT, I would like details of the ' + name + '.')}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>
 </div>`;
 
+const src = im => im === 'single-edge-remover' ? 'images/single-edge-remover.jpg' : 'images/cut/' + im + '.webp';
 const card = p => `<article class="card" id="${esc(p.img[0])}">
-  <div class="shot">${p.img.map((im, i) => `<img src="images/${esc(im)}.jpg" alt="${esc(p.name)}${i ? ', another view' : ''}" loading="lazy">`).join('')}</div>
+  <div class="shot">${p.img.map((im, i) => `<img src="${src(im)}" alt="${esc(p.name)}${i ? ', another view' : ''}" loading="lazy">`).join('')}</div>
   <div class="info">
     <h3>${esc(p.name)}</h3>
     <ul class="specs">${p.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -72,8 +73,8 @@ if (menuBtn && nav) menuBtn.addEventListener('click', () => {
 /* Home: category tiles and featured machines */
 const tiles = document.getElementById('cat-tiles');
 if (tiles) tiles.innerHTML = CATEGORIES.map(c => `<a class="tile" href="products.html#${c.id}">
-  <img src="images/${c.img}.jpg" alt="" loading="lazy">
-  <span><b>${esc(c.name)}</b><small>${PRODUCTS.filter(p => p.cat === c.id).length} machines</small></span>
+  <img src="${src(c.img)}" alt="" loading="lazy">
+  <span><b>${esc(c.name)}</b><small>${esc(c.blurb)}</small><em>${PRODUCTS.filter(p => p.cat === c.id).length} machines <i aria-hidden="true">→</i></em></span>
 </a>`).join('');
 const featured = document.getElementById('featured');
 if (featured) featured.innerHTML = PRODUCTS.filter(p => p.featured).map(card).join('');
