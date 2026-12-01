@@ -215,3 +215,8 @@ address{color:#2b2f36}
 .foot{background:#0d0f13;color:#b6bac3}
 .bar{background:rgba(255,255,255,.95);border-top-color:var(--line)}
 .card:hover,.tile:hover{border-color:#c9cdd4}
+
+/* One shared left edge for header, chips, bands and footer */
+.top,.foot{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.top .wrap,.foot .wrap{padding-left:0;padding-right:0}
+.chips{padding-left:max(5vw,18px,calc((100% - 1240px)/2));padding-right:max(5vw,18px,calc((100% - 1240px)/2))}
